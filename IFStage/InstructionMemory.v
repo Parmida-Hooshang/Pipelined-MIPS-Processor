@@ -8,7 +8,7 @@ module InstructionMemory(
     reg [31:0] i_memory[0:1023];
 	 
 	initial begin
-		$readmemh("IMemory.mem", i_memory);
+		$readmemh("IFStage/IMemory.mem", i_memory);
 	end
 
     always @(*) begin
