@@ -7,6 +7,7 @@ module Hazard4(
     input [31:0] read_data_m,
     input [31:0] alu_out_m,
     input [4:0] write_reg_m,
+    input en,
 
     output reg reg_write_w,
     output reg mem_to_reg_w,
@@ -16,11 +17,13 @@ module Hazard4(
     );
 
     always @(posedge clk) begin
-        reg_write_w <= reg_write_m; 
-        mem_to_reg_w <= mem_to_reg_m; 
-        read_data_w <= read_data_m; 
-        alu_out_w <= alu_out_m;
-        write_reg_w <= write_reg_m;  
+        if (en) begin
+            reg_write_w <= reg_write_m; 
+            mem_to_reg_w <= mem_to_reg_m; 
+            read_data_w <= read_data_m; 
+            alu_out_w <= alu_out_m;
+            write_reg_w <= write_reg_m; 
+        end 
     end
     
 endmodule

@@ -33,9 +33,6 @@ module Hazard2(
     always @(posedge clk) begin
         if(clr) begin
             // nop
-            reg_write_e <= 0;
-            mem_to_reg_e <= 0;
-            mem_write_e <= 0;
         end
         else begin
             reg_write_e <= reg_write_d;

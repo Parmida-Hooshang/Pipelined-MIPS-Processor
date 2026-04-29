@@ -18,11 +18,6 @@ reg   write                                = 0 ;
 // TestUnit Outputs
 
 initial begin
-    $dumpfile("test.vcd");
-    $dumpvars(0, TestUnit_TB);
-end
-
-initial begin
     forever #(PERIOD/2)  clk=~clk;
 end
 
@@ -33,6 +28,18 @@ TestUnit  u_TestUnit (
     .read                    ( read          ),       
     .write                   ( write         )        
 );
+
+integer i;
+initial begin
+    $dumpfile("test.vcd");
+    $dumpvars(0, TestUnit_TB);
+
+    // dumping cache lines
+    for (i = 0; i < 1024 ; i = i + 1) begin
+        $dumpvars(0, u_TestUnit.csh.cache_set1[i]);
+        $dumpvars(0, u_TestUnit.csh.cache_set2[i]);
+    end
+end
 
 initial begin
     #2
@@ -81,7 +88,7 @@ initial begin
     addr = 12 + 8192;
     write = 0;
     read = 1;
-    // most probably missed
+    // most probably available
 
     #100
 

@@ -13,6 +13,13 @@ module RegFile(
 
     reg [31:0] register[31:0];
 
+    integer i;
+    initial begin
+        for (i = 0; i < 32; i = i + 1) begin
+            register[i] = 0;
+        end
+    end
+
     always @(*) begin
         rd1 = register[a1];
         rd2 = register[a2];
