@@ -29,13 +29,13 @@ module ControlUnit(
 			
 			6'b101011: begin // sw
 				reg_write = 0; reg_dst = 1'bx; alu_src = 1;
-                branch = 0; mem_write = 1; mem_to_reg = 1'bx;
+                branch = 0; mem_write = 1; mem_to_reg = 0;
                 alu_op = 2'b00;
 			end
 			
 			6'b000100: begin // beq
 				reg_write = 0; reg_dst = 1'bx; alu_src = 0;
-                branch = 1; mem_write = 0; mem_to_reg = 1'bx;
+                branch = 1; mem_write = 0; mem_to_reg = 0;
                 alu_op = 2'b01;
 			end
 
@@ -47,7 +47,7 @@ module ControlUnit(
 		
 			default: begin // nop
 				reg_write = 0; reg_dst = 1'bx; alu_src = 1'bx;
-                branch = 0; mem_write = 0; mem_to_reg = 1'bx;
+                branch = 0; mem_write = 0; mem_to_reg = 0;
                 alu_op = 2'bxx;
 			end
 			

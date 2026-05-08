@@ -31,7 +31,7 @@ module Processor(
                 mem_to_reg_m, mem_to_reg_w, mem_write_d, mem_write_e,
                 mem_write_m, alu_src_d, alu_src_e, reg_dst_d, reg_dst_e, 
                 forward_a_d, forward_b_d, flush_e, miss, memory_write,
-                stall_m, stall_w, read_signal, cache_write;
+                stall_m, stall_w, read_signal, cache_write, stall_e;
     wire [1:0] alu_op, forward_a_e, forward_b_e;
     wire [2:0] alu_ctrl_d, alu_ctrl_e;
     wire [4:0] write_reg_e, write_reg_m, write_reg_w, rs_e, rt_e, rd_e;
@@ -131,6 +131,7 @@ module Processor(
         .rd_d(instr_d[15:11]),
         .imm_d(imm_d),
         .clr(flush_e),
+        .stall(stall_e),
         .reg_write_e(reg_write_e),
         .mem_to_reg_e(mem_to_reg_e),
         .mem_write_e(mem_write_e),
@@ -298,6 +299,7 @@ module Processor(
         .forward_b_d(forward_b_d),
         .stall_d(stall_d),
         .stall_f(stall_f),
+        .stall_e(stall_e),
         .stall_m(stall_m),
         .stall_w(stall_w)
     );

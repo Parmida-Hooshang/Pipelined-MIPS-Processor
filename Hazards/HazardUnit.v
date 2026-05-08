@@ -23,11 +23,12 @@ module HazardUnit(
     output reg forward_b_d,
     output reg stall_d,
     output reg stall_f,
+    output reg stall_e,
     output reg stall_m,
     output reg stall_w
     );
 
-    reg lw_stall, branch_stall, mem_stall, prev_flush;
+    reg lw_stall, branch_stall, mem_stall, prev_stall_e;
 
     always @(*) begin
         // forwarding
@@ -70,10 +71,12 @@ module HazardUnit(
         stall_m = (stall_m === 1'bx || stall_m === 1'bz) ? 0 : stall_m;
         stall_w = mem_stall;
         stall_w = (stall_w === 1'bx || stall_w === 1'bz) ? 0 : stall_w;
+        stall_e = mem_stall;
+        stall_e = (stall_e === 1'bx || stall_e === 1'bz) ? 0 : stall_e;
+        flush_e = branch_stall;
+        flush_e = (flush_e === 1'bx || flush_e === 1'bz) ? 0 : flush_e;
 
-        flush_e = (branch_stall || mem_stall);
-
-        if (!(prev_flush === 0 && flush_e) && rt_e != 0 && (rs_d == rt_e || rt_d == rt_e) && mem_to_reg_e) begin
+        if (!(prev_stall_e === 0 && stall_e) && rt_e != 0 && (rs_d == rt_e || rt_d == rt_e) && mem_to_reg_e) begin
             lw_stall = 1;    
         end
         else begin
@@ -83,7 +86,7 @@ module HazardUnit(
 
     always @(posedge clk) begin
         if (!mem_stall) begin
-           prev_flush <= flush_e;   
+           prev_stall_e <= stall_e;   
         end     
     end
     
