@@ -98,14 +98,14 @@ module Cache(
                 end
             end
             else begin
-                // modify data and set the dirty bit on sw
+                // modify data and set the dirty bit on sw (or preserve the dirty bit if it's a silent write)
                 if(cache_set1[addr[11:2]][53] && cache_set1[addr[11:2]][51:32] == addr[31:12]) begin
                     cache_set1[addr[11:2]][31:0] <= write_data_cache;
-                    cache_set1[addr[11:2]][52] <= !(read);
+                    cache_set1[addr[11:2]][52] <= ((read || cache_set1[addr[11:2]][31:0] == write_data_cache) ? cache_set1[addr[11:2]][52] : 1);
                 end
                 else begin
                     cache_set2[addr[11:2]][31:0] <= write_data_cache;
-                    cache_set2[addr[11:2]][52] <= !(read);
+                    cache_set2[addr[11:2]][52] <= ((read || cache_set2[addr[11:2]][31:0] == write_data_cache) ? cache_set2[addr[11:2]][52] : 1);
                 end
             end
         end
