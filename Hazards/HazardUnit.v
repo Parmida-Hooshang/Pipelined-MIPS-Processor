@@ -10,6 +10,8 @@ module HazardUnit(
     input [4:0] write_reg_e,
     input reg_write_e,
     input mem_to_reg_e,
+    input mem_to_reg_d,
+    input mem_write_d,
     input [4:0] rs_e,
     input [4:0] rt_e,
     input [4:0] rs_d,
@@ -25,10 +27,11 @@ module HazardUnit(
     output reg stall_f,
     output reg stall_e,
     output reg stall_m,
-    output reg stall_w
+    output reg stall_w,
+    output reg lw_stall
     );
 
-    reg lw_stall, branch_stall, mem_stall, prev_stall_e;
+    reg branch_stall, mem_stall, prev_stall_e;
 
     always @(*) begin
         // forwarding
@@ -63,6 +66,13 @@ module HazardUnit(
 
         mem_stall = read_signal;
 
+        if (!(prev_stall_e === 0 && mem_stall) && rt_e != 0 && (rs_d == rt_e || rt_d == rt_e) && mem_to_reg_e && (!mem_to_reg_d) && (!mem_write_d)) begin
+            lw_stall = 1;    
+        end
+        else begin
+            lw_stall = 0;
+        end
+
         stall_f = (lw_stall || branch_stall || mem_stall);
         stall_f = (stall_f === 1'bx || stall_f === 1'bz) ? 0 : stall_f;
         stall_d = (lw_stall || branch_stall || mem_stall);
@@ -76,12 +86,6 @@ module HazardUnit(
         flush_e = branch_stall;
         flush_e = (flush_e === 1'bx || flush_e === 1'bz) ? 0 : flush_e;
 
-        if (!(prev_stall_e === 0 && stall_e) && rt_e != 0 && (rs_d == rt_e || rt_d == rt_e) && mem_to_reg_e) begin
-            lw_stall = 1;    
-        end
-        else begin
-            lw_stall = 0;
-        end
     end
 
     always @(posedge clk) begin
